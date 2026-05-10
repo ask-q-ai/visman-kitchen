@@ -1,0 +1,382 @@
+components:
+
+  # ── fridge ───────────────────────────────────────────────────────────────────
+  # Main body (tall box), door panel (slightly raised box), handle (thin vertical box).
+  # Bindings:
+  #   bodyColor    hex color for the main fridge body
+  #   handleColor  hex color for the door handle
+  fridge:
+    context: threejs
+    type: group
+    children:
+      - id: fridge-body
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 1.0
+          z: 0
+        size:
+          width: 0.75
+          height: 2.0
+          depth: 0.65
+        material:
+          color: "{{ bodyColor }}"
+          roughness: 0.2
+          metalness: 0.6
+
+      - id: fridge-door
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 1.0
+          z: 0.33
+        size:
+          width: 0.72
+          height: 1.96
+          depth: 0.04
+        material:
+          color: "{{ bodyColor }}"
+          roughness: 0.15
+          metalness: 0.7
+
+      - id: fridge-handle
+        context: threejs
+        type: box
+        position:
+          x: 0.28
+          y: 1.2
+          z: 0.37
+        size:
+          width: 0.04
+          height: 0.45
+          depth: 0.04
+        material:
+          color: "{{ handleColor }}"
+          roughness: 0.3
+          metalness: 0.8
+
+  # ── stove ────────────────────────────────────────────────────────────────────
+  # Body (box), flat cooktop surface (thin box), 4 burner rings (flat cylinders), control panel front.
+  # Bindings:
+  #   bodyColor    hex color for the stove body
+  #   burnerColor  hex color for the burner rings
+  stove:
+    context: threejs
+    type: group
+    children:
+      - id: stove-body
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.45
+          z: 0
+        size:
+          width: 0.9
+          height: 0.9
+          depth: 0.65
+        material:
+          color: "{{ bodyColor }}"
+          roughness: 0.3
+          metalness: 0.5
+
+      - id: stove-cooktop
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.91
+          z: 0
+        size:
+          width: 0.9
+          height: 0.02
+          depth: 0.65
+        material:
+          color: "#1A1A1A"
+          roughness: 0.2
+          metalness: 0.4
+
+      - id: stove-burner-fl
+        context: threejs
+        type: cylinder
+        position:
+          x: -0.22
+          y: 0.93
+          z: 0.15
+        size:
+          radiusTop: 0.1
+          radiusBottom: 0.1
+          height: 0.02
+        material:
+          color: "{{ burnerColor }}"
+          roughness: 0.4
+          metalness: 0.6
+
+      - id: stove-burner-fr
+        context: threejs
+        type: cylinder
+        position:
+          x: 0.22
+          y: 0.93
+          z: 0.15
+        size:
+          radiusTop: 0.1
+          radiusBottom: 0.1
+          height: 0.02
+        material:
+          color: "{{ burnerColor }}"
+          roughness: 0.4
+          metalness: 0.6
+
+      - id: stove-burner-bl
+        context: threejs
+        type: cylinder
+        position:
+          x: -0.22
+          y: 0.93
+          z: -0.15
+        size:
+          radiusTop: 0.12
+          radiusBottom: 0.12
+          height: 0.02
+        material:
+          color: "{{ burnerColor }}"
+          roughness: 0.4
+          metalness: 0.6
+
+      - id: stove-burner-br
+        context: threejs
+        type: cylinder
+        position:
+          x: 0.22
+          y: 0.93
+          z: -0.15
+        size:
+          radiusTop: 0.12
+          radiusBottom: 0.12
+          height: 0.02
+        material:
+          color: "{{ burnerColor }}"
+          roughness: 0.4
+          metalness: 0.6
+
+      - id: stove-control-panel
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.82
+          z: 0.33
+        size:
+          width: 0.88
+          height: 0.14
+          depth: 0.02
+        material:
+          color: "#2C2C2C"
+          roughness: 0.5
+          metalness: 0.3
+
+  # ── kettle ───────────────────────────────────────────────────────────────────
+  # Body (wide cylinder), spout (thin angled box), handle (thin box), lid (flat cylinder).
+  # Bindings:
+  #   bodyColor    hex color for the kettle body
+  #   accentColor  hex color for the handle and lid
+  kettle:
+    context: threejs
+    type: group
+    children:
+      - id: kettle-body
+        context: threejs
+        type: cylinder
+        position:
+          x: 0
+          y: 0.18
+          z: 0
+        size:
+          radiusTop: 0.12
+          radiusBottom: 0.14
+          height: 0.28
+        material:
+          color: "{{ bodyColor }}"
+          roughness: 0.2
+          metalness: 0.7
+
+      - id: kettle-lid
+        context: threejs
+        type: cylinder
+        position:
+          x: 0
+          y: 0.34
+          z: 0
+        size:
+          radiusTop: 0.06
+          radiusBottom: 0.12
+          height: 0.04
+        material:
+          color: "{{ accentColor }}"
+          roughness: 0.3
+          metalness: 0.5
+
+      - id: kettle-spout
+        context: threejs
+        type: box
+        position:
+          x: 0.18
+          y: 0.22
+          z: 0
+        size:
+          width: 0.1
+          height: 0.05
+          depth: 0.05
+        material:
+          color: "{{ bodyColor }}"
+          roughness: 0.2
+          metalness: 0.7
+
+      - id: kettle-handle
+        context: threejs
+        type: box
+        position:
+          x: -0.18
+          y: 0.22
+          z: 0
+        size:
+          width: 0.04
+          height: 0.22
+          depth: 0.04
+        material:
+          color: "{{ accentColor }}"
+          roughness: 0.4
+          metalness: 0.3
+
+  # ── blender ──────────────────────────────────────────────────────────────────
+  # Base motor unit (box), jug body (tapered cylinder), jug lid (small cylinder).
+  # Bindings:
+  #   baseColor   hex color for the motor base
+  #   jugColor    hex color for the blender jug
+  blender:
+    context: threejs
+    type: group
+    children:
+      - id: blender-base
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.1
+          z: 0
+        size:
+          width: 0.22
+          height: 0.2
+          depth: 0.22
+        material:
+          color: "{{ baseColor }}"
+          roughness: 0.3
+          metalness: 0.4
+
+      - id: blender-jug
+        context: threejs
+        type: cylinder
+        position:
+          x: 0
+          y: 0.42
+          z: 0
+        size:
+          radiusTop: 0.1
+          radiusBottom: 0.09
+          height: 0.44
+        material:
+          color: "{{ jugColor }}"
+          roughness: 0.05
+          metalness: 0.1
+
+      - id: blender-lid
+        context: threejs
+        type: cylinder
+        position:
+          x: 0
+          y: 0.66
+          z: 0
+        size:
+          radiusTop: 0.05
+          radiusBottom: 0.1
+          height: 0.06
+        material:
+          color: "{{ baseColor }}"
+          roughness: 0.3
+          metalness: 0.4
+
+  # ── utensils ─────────────────────────────────────────────────────────────────
+  # Utensil holder (cylinder container), 3 utensil handles (thin cylinders) of varying height.
+  # Bindings:
+  #   holderColor   hex color for the holder container
+  #   utensilColor  hex color for the utensil handles
+  utensils:
+    context: threejs
+    type: group
+    children:
+      - id: utensils-holder
+        context: threejs
+        type: cylinder
+        position:
+          x: 0
+          y: 0.1
+          z: 0
+        size:
+          radiusTop: 0.1
+          radiusBottom: 0.1
+          height: 0.2
+        material:
+          color: "{{ holderColor }}"
+          roughness: 0.6
+          metalness: 0.1
+
+      - id: utensil-spoon
+        context: threejs
+        type: cylinder
+        position:
+          x: -0.04
+          y: 0.38
+          z: 0.02
+        size:
+          radiusTop: 0.012
+          radiusBottom: 0.012
+          height: 0.36
+        material:
+          color: "{{ utensilColor }}"
+          roughness: 0.3
+          metalness: 0.7
+
+      - id: utensil-spatula
+        context: threejs
+        type: cylinder
+        position:
+          x: 0.04
+          y: 0.42
+          z: -0.02
+        size:
+          radiusTop: 0.012
+          radiusBottom: 0.012
+          height: 0.44
+        material:
+          color: "{{ utensilColor }}"
+          roughness: 0.3
+          metalness: 0.7
+
+      - id: utensil-ladle
+        context: threejs
+        type: cylinder
+        position:
+          x: 0
+          y: 0.35
+          z: 0.05
+        size:
+          radiusTop: 0.012
+          radiusBottom: 0.012
+          height: 0.3
+        material:
+          color: "{{ utensilColor }}"
+          roughness: 0.3
+          metalness: 0.7

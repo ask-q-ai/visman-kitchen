@@ -1,0 +1,13 @@
+{
+  "version": "2", "kind": "visman", "id": "visman-kitchen",
+  "name": "VisMan Kitchen",
+  "description": "Reusable 3D kitchen appliance components — fridge, stove, kettle, blender, and utensils.",
+  "category": "visman-components", "author": "ask-q-ai",
+  "tags": ["visman", "threejs", "components", "household", "kitchen", "q-visman-household"],
+  "entry": { "path": "components/kitchen.yaml", "type": "visman-components" },
+  "sources": [
+    { "path": "components/kitchen.yaml", "type": "visman-components" },
+    { "path": "scenes/kitchen-counter-demo.yaml", "type": "visman-scene" },
+    { "path": "scenes/appliance-showroom-demo.yaml", "type": "visman-scene" }
+  ]
+}

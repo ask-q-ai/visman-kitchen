@@ -1,0 +1,234 @@
+viewport:
+  width: 960
+  height: 640
+  fit: contain
+  align: center
+
+camera:
+  position:
+    x: 0
+    y: 5
+    z: 14
+  target:
+    x: 0
+    y: 1.0
+    z: 0
+
+lights:
+  - type: ambient
+    intensity: 0.75
+    color: 16777215
+  - type: directional
+    position:
+      x: 8
+      y: 14
+      z: 10
+    intensity: 0.9
+    color: 16777215
+  - type: directional
+    position:
+      x: -8
+      y: 10
+      z: -4
+    intensity: 0.4
+    color: 16777215
+
+objects:
+  # ── Showroom floor ────────────────────────────────────────────────────────────
+  - id: floor
+    context: threejs
+    type: box
+    position:
+      x: 0
+      y: -0.08
+      z: 0
+    size:
+      width: 26
+      height: 0.16
+      depth: 10
+    material:
+      color: "#F0EEEB"
+      roughness: 0.4
+      metalness: 0.05
+    tags: ["background"]
+
+  # ── Fridge ────────────────────────────────────────────────────────────────────
+  - id: showroom-fridge
+    from:
+      path: ../components/kitchen.yaml
+      name: fridge
+    position:
+      x: -9
+      y: 0
+      z: 0
+    bindings:
+      bodyColor: "#E0E0E0"
+      handleColor: "#9E9E9E"
+    tags: ["appliance", "main"]
+
+  # ── Stove ─────────────────────────────────────────────────────────────────────
+  - id: showroom-stove
+    from:
+      path: ../components/kitchen.yaml
+      name: stove
+    position:
+      x: -4.5
+      y: 0
+      z: 0
+    bindings:
+      bodyColor: "#BDBDBD"
+      burnerColor: "#424242"
+    tags: ["appliance", "main"]
+
+  # ── Kettle ────────────────────────────────────────────────────────────────────
+  - id: showroom-kettle
+    from:
+      path: ../components/kitchen.yaml
+      name: kettle
+    position:
+      x: 0
+      y: 0
+      z: 0
+    bindings:
+      bodyColor: "#1565C0"
+      accentColor: "#F5F5F5"
+    tags: ["appliance", "main"]
+
+  # ── Blender ───────────────────────────────────────────────────────────────────
+  - id: showroom-blender
+    from:
+      path: ../components/kitchen.yaml
+      name: blender
+    position:
+      x: 4.5
+      y: 0
+      z: 0
+    bindings:
+      baseColor: "#37474F"
+      jugColor: "#B2EBF2"
+    tags: ["appliance", "main"]
+
+  # ── Utensils ──────────────────────────────────────────────────────────────────
+  - id: showroom-utensils
+    from:
+      path: ../components/kitchen.yaml
+      name: utensils
+    position:
+      x: 9
+      y: 0
+      z: 0
+    bindings:
+      holderColor: "#795548"
+      utensilColor: "#B0BEC5"
+    tags: ["appliance", "main"]
+
+  # ── Label: Fridge ─────────────────────────────────────────────────────────────
+  - id: label-fridge
+    context: canvas
+    type: text
+    position:
+      x: 96
+      y: 590
+    anchor: center
+    properties:
+      text: "fridge"
+    style:
+      fillStyle: "#334155"
+      fontSize: 13
+      fontWeight: "bold"
+    tags: ["labels"]
+
+  # ── Label: Stove ──────────────────────────────────────────────────────────────
+  - id: label-stove
+    context: canvas
+    type: text
+    position:
+      x: 240
+      y: 590
+    anchor: center
+    properties:
+      text: "stove"
+    style:
+      fillStyle: "#334155"
+      fontSize: 13
+      fontWeight: "bold"
+    tags: ["labels"]
+
+  # ── Label: Kettle ─────────────────────────────────────────────────────────────
+  - id: label-kettle
+    context: canvas
+    type: text
+    position:
+      x: 480
+      y: 590
+    anchor: center
+    properties:
+      text: "kettle"
+    style:
+      fillStyle: "#334155"
+      fontSize: 13
+      fontWeight: "bold"
+    tags: ["labels"]
+
+  # ── Label: Blender ────────────────────────────────────────────────────────────
+  - id: label-blender
+    context: canvas
+    type: text
+    position:
+      x: 720
+      y: 590
+    anchor: center
+    properties:
+      text: "blender"
+    style:
+      fillStyle: "#334155"
+      fontSize: 13
+      fontWeight: "bold"
+    tags: ["labels"]
+
+  # ── Label: Utensils ───────────────────────────────────────────────────────────
+  - id: label-utensils
+    context: canvas
+    type: text
+    position:
+      x: 864
+      y: 590
+    anchor: center
+    properties:
+      text: "utensils"
+    style:
+      fillStyle: "#334155"
+      fontSize: 13
+      fontWeight: "bold"
+    tags: ["labels"]
+
+  # ── Canvas title ──────────────────────────────────────────────────────────────
+  - id: title-panel
+    context: canvas
+    type: rectangle
+    position:
+      x: 24
+      y: 24
+    size:
+      width: 260
+      height: 52
+    style:
+      fillStyle: "rgba(15, 23, 42, 0.82)"
+      strokeStyle: "#334155"
+      lineWidth: 2
+    tags: ["labels"]
+
+  - id: title-text
+    context: canvas
+    type: text
+    position:
+      x: 154
+      y: 56
+    anchor: center
+    properties:
+      text: "Appliance Showroom"
+    style:
+      fillStyle: "#F1F5F9"
+      fontSize: 18
+      fontWeight: "bold"
+    tags: ["labels"]

@@ -1,0 +1,193 @@
+viewport:
+  width: 960
+  height: 640
+  fit: contain
+  align: center
+
+camera:
+  position:
+    x: 0
+    y: 3
+    z: 8
+  target:
+    x: 0
+    y: 0.6
+    z: 0
+
+lights:
+  - type: ambient
+    intensity: 0.6
+    color: 16777215
+  - type: directional
+    position:
+      x: 5
+      y: 8
+      z: 6
+    intensity: 1.0
+    color: 16764108
+  - type: directional
+    position:
+      x: -3
+      y: 5
+      z: -2
+    intensity: 0.35
+    color: 16777215
+
+objects:
+  # ── Floor ─────────────────────────────────────────────────────────────────────
+  - id: floor
+    context: threejs
+    type: box
+    position:
+      x: 0
+      y: -0.08
+      z: 0
+    size:
+      width: 10
+      height: 0.16
+      depth: 8
+    material:
+      color: "#D4C5A9"
+      roughness: 0.85
+      metalness: 0.0
+    tags: ["background"]
+
+  # ── Back wall ─────────────────────────────────────────────────────────────────
+  - id: back-wall
+    context: threejs
+    type: box
+    position:
+      x: 0
+      y: 1.5
+      z: -4
+    size:
+      width: 10
+      height: 3.2
+      depth: 0.12
+    material:
+      color: "#F2EDE4"
+      roughness: 0.95
+      metalness: 0.0
+    tags: ["background"]
+
+  # ── Counter surface ───────────────────────────────────────────────────────────
+  - id: counter-top
+    context: threejs
+    type: box
+    position:
+      x: 0
+      y: 0.88
+      z: -1.2
+    size:
+      width: 4.5
+      height: 0.08
+      depth: 0.8
+    material:
+      color: "#8C7B6B"
+      roughness: 0.4
+      metalness: 0.1
+    tags: ["background"]
+
+  - id: counter-body
+    context: threejs
+    type: box
+    position:
+      x: 0
+      y: 0.44
+      z: -1.2
+    size:
+      width: 4.5
+      height: 0.88
+      depth: 0.8
+    material:
+      color: "#C8B8A2"
+      roughness: 0.7
+      metalness: 0.0
+    tags: ["background"]
+
+  # ── Stove (behind counter, against wall) ──────────────────────────────────────
+  - id: kitchen-stove
+    from:
+      path: ../components/kitchen.yaml
+      name: stove
+    position:
+      x: -1.4
+      y: 0
+      z: -2.2
+    bindings:
+      bodyColor: "#BDBDBD"
+      burnerColor: "#555555"
+    tags: ["appliance", "main"]
+
+  # ── Kettle (on counter left) ──────────────────────────────────────────────────
+  - id: kitchen-kettle
+    from:
+      path: ../components/kitchen.yaml
+      name: kettle
+    position:
+      x: -1.2
+      y: 0.92
+      z: -1.2
+    bindings:
+      bodyColor: "#C0392B"
+      accentColor: "#2C2C2C"
+    tags: ["appliance", "main"]
+
+  # ── Blender (on counter centre) ───────────────────────────────────────────────
+  - id: kitchen-blender
+    from:
+      path: ../components/kitchen.yaml
+      name: blender
+    position:
+      x: 0.2
+      y: 0.92
+      z: -1.2
+    bindings:
+      baseColor: "#2C2C2C"
+      jugColor: "#B3D9F2"
+    tags: ["appliance", "main"]
+
+  # ── Utensils (on counter right) ───────────────────────────────────────────────
+  - id: kitchen-utensils
+    from:
+      path: ../components/kitchen.yaml
+      name: utensils
+    position:
+      x: 1.4
+      y: 0.92
+      z: -1.2
+    bindings:
+      holderColor: "#8B6340"
+      utensilColor: "#C0C0C0"
+    tags: ["appliance", "main"]
+
+  # ── Canvas title ──────────────────────────────────────────────────────────────
+  - id: title-panel
+    context: canvas
+    type: rectangle
+    position:
+      x: 24
+      y: 24
+    size:
+      width: 220
+      height: 52
+    style:
+      fillStyle: "rgba(15, 23, 42, 0.82)"
+      strokeStyle: "#334155"
+      lineWidth: 2
+    tags: ["labels"]
+
+  - id: title-text
+    context: canvas
+    type: text
+    position:
+      x: 134
+      y: 56
+    anchor: center
+    properties:
+      text: "Kitchen Counter"
+    style:
+      fillStyle: "#F1F5F9"
+      fontSize: 18
+      fontWeight: "bold"
+    tags: ["labels"]
